@@ -1,1 +1,1 @@
-https://documenter.getpostman.com/view/28690062/2s9Y5Wy45M
+[API 명세서](https://documenter.getpostman.com/view/28690062/2s9Y5Wy45M)
