@@ -25,21 +25,20 @@ Node.js 서버에서 MySQL 서버로 접근이 필요한 경우 Redis를 이용�
 ## 복합 인덱스를 이용한 조회 속도 개선
 
 ## SSE 알림
-
-sse(Sever-sent-Event)란?
+- sse(Sever-sent-Event)란?
     - 서버에서 클라이언트로 text message를 보내는 브라우저 기반 웹 애플리케이션 기술이며 HTTP의 persistent connections을 기반으로하는 HTML5 표준 기술입니다.
     - SSE 방식의 알림 도입 이유 : event가 발생한 경우 데이터를 받으므로 효율적입니다. 저희 서비스도 event발생을 기준으로 알림을 생성하길 원했기 적합하다고 판단했습니다.
-sse 이슈
+- sse 이슈
     - 구독 요청 시 sse connenction이 유지되면 JPA의 영속성 컨텍스트 또한 유지되어서 이 시간동안 db connenction 자원 반납이 되지 않는 문제가 있었고 다음과 같은 해결방법들을 고민했습니다.
-해결 방법 1. open session in view (JPA 설정)을 false로 설정합니다.
+- 해결 방법 1. open session in view (JPA 설정)을 false로 설정합니다.
     - 위 방법을 사용하면 JPA 영속성 컨텍스트가 트랜잭션이 종료되는 시점에 종료되며 db connection 자원을 반납할 수 있다.
     하지만 Lazy Loading을 사용할 수 없었고 이를 많이 사용하고 있는 저희 서비스와는 맞지않는 방법이라고 판단했습니다.
-해결 방법 2. db connection을 늘린다.
+- 해결 방법 2. db connection을 늘린다.
     - 기본 10개인 db connection 자원을 임의로 증가시켜 해결할 수 있다.
     - 하지만 MySQL 공식 문서에 따르면 사용자 600정도를 기준으로 15 ~ 20개의 connection이 적절하다고 합니다.
     - 또한 connection pool에 많은 connection을 생성하면, 그만큼 메모리를 추가로 사용하게 되므로 성능 저하를 유발 할 수 있고 thread Pool을 늘려도 context switiching으로 인한 한계가 존재합니다.
-해결 방법 3. 구독 요청을 비동기로 처리한다.
+- 해결 방법 3. 구독 요청을 비동기로 처리한다.
     - 10개의 thread pool을 설정하여 sse connection이 유지되는 시간과 관계없이 db connection을 반납하도록 처리했습니다. 이를 통해 Lazy Loading기능을 유지하고, 추가적인 메모리도 적게 사용하며 이슈를 해결하였습니다.
-알림 발생
+- 알림 발생
     - 경매 종료 시 알림은 구매자 및 판매자에게 동적으로 생성되고 전송됩니다.
     - 그 외의 알림은 전송되는 경우에따라 미리 예약된 명령어가 전송됩니다.
