@@ -25,6 +25,7 @@ Node.js 서버에서 MySQL 서버로 접근이 필요한 경우 Redis를 이용�
 ## 복합 인덱스를 이용한 조회 속도 개선
 
 ## SSE 알림
+
 - sse(Sever-sent-Event)란?
     - 서버에서 클라이언트로 text message를 보내는 브라우저 기반 웹 애플리케이션 기술이며 HTTP의 persistent connections을 기반으로하는 HTML5 표준 기술입니다.
     - SSE 방식의 알림 도입 이유 : event가 발생한 경우 데이터를 받으므로 효율적입니다. 저희 서비스도 event발생을 기준으로 알림을 생성하길 원했기 적합하다고 판단했습니다.
