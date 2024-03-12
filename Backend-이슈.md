@@ -45,7 +45,7 @@ Node.js 서버에서 MySQL 서버로 접근이 필요한 경우 Redis를 이용�
 - 해결 방법 1. open session in view (JPA 설정)을 false로 설정합니다.
     - 위 방법을 사용하면 JPA 영속성 컨텍스트가 트랜잭션이 종료되는 시점에 종료되며 db connection 자원을 반납할 수 있다.
     하지만 Lazy Loading을 사용할 수 없었고 이를 많이 사용하고 있는 저희 서비스와는 맞지않는 방법이라고 판단했습니다.
-- 해결 방법 2. db connection을 늘린다.
+- 해결 방법 2. HikariCP connection pool size를 늘린다.
     - 기본 10개인 db connection 자원을 임의로 증가시켜 해결할 수 있다.
     - connection pool에 많은 connection을 생성하면, 그만큼 메모리를 추가로 사용하게 되므로 성능 저하를 유발 할 수 있고 thread Pool을 늘려도 context switiching으로 인한 한계가 존재합니다.
 - 해결 방법 3. 구독 요청을 비동기로 처리한다.
