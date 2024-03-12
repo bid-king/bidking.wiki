@@ -47,8 +47,7 @@ Node.js 서버에서 MySQL 서버로 접근이 필요한 경우 Redis를 이용�
     하지만 Lazy Loading을 사용할 수 없었고 이를 많이 사용하고 있는 저희 서비스와는 맞지않는 방법이라고 판단했습니다.
 - 해결 방법 2. db connection을 늘린다.
     - 기본 10개인 db connection 자원을 임의로 증가시켜 해결할 수 있다.
-    - 하지만 MySQL 공식 문서에 따르면 사용자 600정도를 기준으로 15 ~ 20개의 connection이 적절하다고 합니다.
-    - 또한 connection pool에 많은 connection을 생성하면, 그만큼 메모리를 추가로 사용하게 되므로 성능 저하를 유발 할 수 있고 thread Pool을 늘려도 context switiching으로 인한 한계가 존재합니다.
+    - connection pool에 많은 connection을 생성하면, 그만큼 메모리를 추가로 사용하게 되므로 성능 저하를 유발 할 수 있고 thread Pool을 늘려도 context switiching으로 인한 한계가 존재합니다.
 - 해결 방법 3. 구독 요청을 비동기로 처리한다.
     - 10개의 thread pool을 설정하여 sse connection이 유지되는 시간과 관계없이 db connection을 반납하도록 처리했습니다. 이를 통해 Lazy Loading기능을 유지하고, 추가적인 메모리도 적게 사용하며 이슈를 해결하였습니다.
 - 알림 발생
