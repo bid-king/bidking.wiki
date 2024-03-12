@@ -48,6 +48,7 @@ Node.js 서버에서 MySQL 서버로 접근이 필요한 경우 Redis를 이용�
 - 해결 방법 2. HikariCP connection pool size를 늘린다.
     - 기본 10개인 db connection 자원을 임의로 증가시켜 해결할 수 있다.
     - connection pool에 많은 connection을 생성하면, 그만큼 메모리를 추가로 사용하게 되므로 성능 저하를 유발 할 수 있고 thread Pool을 늘려도 context switiching으로 인한 한계가 존재합니다.
+    - HikariCP github wiki에 따르면 Connection수를 과도하게 설정할경우 성능에 악영향을 미치므로 각자의 환경에 맞게 테스트해가며 적절한 수를 찾는것이 중요하다고 합니다. PostgreSQL의 경우 connections = ((core_count * 2) + effective_spindle_count)의 공식으로 connection수를 설정하는것을 추천하고있습니다. 따라서 임의로 connection의 수를 늘리는방법은 선택하지 않았습니다.
 - 해결 방법 3. 구독 요청을 비동기로 처리한다.
     - 10개의 thread pool을 설정하여 sse connection이 유지되는 시간과 관계없이 db connection을 반납하도록 처리했습니다. 이를 통해 Lazy Loading기능을 유지하고, 추가적인 메모리도 적게 사용하며 이슈를 해결하였습니다.
 - 알림 발생
